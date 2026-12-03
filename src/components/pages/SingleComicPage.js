@@ -7,9 +7,10 @@ import ErrorMessage from '../errorMessage/ErrorMessage';
 import './singleComicPage.scss';
 
 const SingleComicPage = () => {
+
     const { comicId } = useParams();
     const [comic, setComic] = useState(null);
-    const { loading, error, getComics, clearError } = useMarvelService();
+    const { loading, error, getComic, clearError } = useMarvelService();
 
     useEffect(() => {
         updateComic();
@@ -17,7 +18,7 @@ const SingleComicPage = () => {
 
     const updateComic = () => {
         clearError();
-        getComics(comicId)
+        getComic(comicId)
             .then(onComicLoaded)
     }
 
@@ -41,7 +42,7 @@ const SingleComicPage = () => {
 const View = ({ comic }) => {
     const { title, description, pageCount, thumbnail, language, price } = comic;
     return (
-        <div className="single-comic">
+        <div className="single-comic" >
             <img src={thumbnail} alt={title} className="single-comic__img" />
             <div className="single-comic__info">
                 <h2 className="single-comic__name">{title}</h2>

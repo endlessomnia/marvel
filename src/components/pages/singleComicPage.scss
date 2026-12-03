@@ -1,5 +1,30 @@
 @import '../../style/variables.scss';
 
+.single-comic-enter {
+  opacity: 0;
+}
+
+.single-comic-enter-active {
+  opacity: 1;
+  visibility: visible;
+  transition: all 300ms;
+}
+
+.single-comic-enter-done {
+  opacity: 1;
+  visibility: visible;
+}
+
+.single-comic-exit {
+  opacity: 1;
+}
+
+.single-comic-exit-active {
+  opacity: 0;
+  visibility: hidden;
+  transition: all 300ms;
+}
+
 .single-comic {
     margin-top: 50px;
     display: grid;
